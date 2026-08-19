@@ -3,7 +3,10 @@
  * Most of these are inherited from Base, but I want to change a few.
  */
 body {
-    color: #526066;
+    margin: 0;
+    background: #090d18;
+    color: #aeb8cd;
+    color-scheme: dark;
 }
 
 h2,
@@ -33,11 +36,27 @@ p {
  * Make the menu have a very faint box-shadow.
  */
 .pure-menu {
-    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+    background: rgba(9, 13, 24, 0.96);
+    border-bottom: 1px solid #20283a;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
 
 .pure-menu-link {
     padding: 0.5em 0.7em;
+    color: #99a6bf;
+    transition: color 160ms ease, background-color 160ms ease;
+}
+
+.pure-menu-heading {
+    color: #f4f7ff;
+    font-weight: 700;
+}
+
+.pure-menu-link:hover,
+.pure-menu-link:focus,
+.pure-menu-selected .pure-menu-link {
+    background: #151c2c;
+    color: #ffffff;
 }
 
 /*
@@ -48,7 +67,7 @@ p {
  */
 
 .banner {
-    background: transparent
+    background: linear-gradient(rgba(5, 9, 18, 0.48), rgba(9, 13, 24, 0.92)),
     url("https://24.media.tumblr.com/ccb268832580ac12951828a1c179de69/tumblr_mo2xbk8JUK1st5lhmo1_1280.jpg")
     0 0 no-repeat fixed;
     text-align: center;
@@ -68,7 +87,7 @@ p {
     font-size: 2em;
     color: white;
     font-weight: 500;
-    text-shadow: 0 1px 1px black;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
 }
 
 /*
@@ -90,9 +109,18 @@ p {
  * Every pricing table has the .pricing-table class
  */
 .pricing-table {
-    border: 1px solid #ddd;
+    overflow: hidden;
+    border: 1px solid #263047;
+    border-radius: 12px;
+    background: #111827;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
     margin: 0 0.5em 2em;
     padding: 0 0 3em;
+}
+
+.pricing-table-selected {
+    border-color: #6e8cff;
+    box-shadow: 0 18px 50px rgba(70, 94, 210, 0.22);
 }
 
 /*
@@ -100,11 +128,11 @@ p {
  * Choose a different color based on the type of pricing table.
  */
 .pricing-table-free .pricing-table-header {
-    background: #519251;
+    background: linear-gradient(145deg, #176b58, #125044);
 }
 
 .pricing-table-biz .pricing-table-header {
-    background: #2c4985;
+    background: linear-gradient(145deg, #425fc7, #293f91);
 }
 
 /*
@@ -112,7 +140,7 @@ p {
  * By default, a header is black/white, and has some styles for its <h2> name.
  */
 .pricing-table-header {
-    background: #111;
+    background: linear-gradient(145deg, #333d52, #20283a);
     color: #fff;
 }
 .pricing-table-header h2 {
@@ -137,7 +165,7 @@ p {
     font-size: 0.2em;
     padding-bottom: 2em;
     font-weight: 400;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.7);
     *color: #fff;
 }
 
@@ -158,8 +186,9 @@ p {
  */
 .pricing-table-list li {
     padding: 0.8em 0;
-    background: #f7f7f7;
-    border-bottom: 1px solid #e7e7e7;
+    background: #111827;
+    border-bottom: 1px solid #202a3e;
+    color: #b9c4d8;
 }
 
 /*
@@ -168,27 +197,43 @@ p {
  * This inherits from Pure Button.
  */
 .button-choose {
-    border: 1px solid #ccc;
-    background: #fff;
-    color: #333;
+    border: 1px solid #475675;
+    background: #1c2639;
+    color: #f4f7ff;
     border-radius: 2em;
     font-weight: bold;
     position: relative;
     bottom: -1.5em;
+    transition: transform 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.button-choose:hover,
+.button-choose:focus {
+    border-color: #8299ff;
+    background: #586fda;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.button-choose:focus-visible,
+.pure-menu-link:focus-visible {
+    outline: 3px solid rgba(130, 153, 255, 0.5);
+    outline-offset: 2px;
 }
 
 .information-head {
-    color: black;
+    color: #eef2ff;
     font-weight: 500;
 }
 
 .footer {
-    background: #111;
-    color: #888;
+    border-top: 1px solid #20283a;
+    background: #070a12;
+    color: #818da6;
     text-align: center;
 }
 .footer a {
-    color: #ddd;
+    color: #a9b9ff;
 }
 
 /*
