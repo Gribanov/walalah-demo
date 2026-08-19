@@ -104,6 +104,7 @@ p {
     border: 1px solid #ddd;
     margin: 0 0.5em 2em;
     padding: 0 0 3em;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
 }
 
 /*
