@@ -23,8 +23,7 @@
 <div class="banner">
     <div class="banner-content">
         <h1 class="banner-head">
-            Simple Pricing.<br>
-            Try before you buy.
+            Sandbox resume test
         </h1>
         <p class="banner-subtitle">Flexible plans for every stage of your business.</p>
     </div>
@@ -125,6 +124,32 @@
         </div>
     </div> <!-- end pricing-tables -->
 
+    <section class="gallery" aria-labelledby="gallery-heading">
+        <h2 id="gallery-heading" class="gallery-heading">Gallery</h2>
+
+        <div class="gallery-frame">
+            <button class="gallery-arrow gallery-arrow-previous" type="button" aria-label="Show previous image">&#10094;</button>
+
+            <div class="gallery-slides" aria-live="polite">
+                <div class="gallery-slide gallery-slide-one is-active" role="img" aria-label="Placeholder image 1 of 5"></div>
+                <div class="gallery-slide gallery-slide-two" role="img" aria-label="Placeholder image 2 of 5" hidden></div>
+                <div class="gallery-slide gallery-slide-three" role="img" aria-label="Placeholder image 3 of 5" hidden></div>
+                <div class="gallery-slide gallery-slide-four" role="img" aria-label="Placeholder image 4 of 5" hidden></div>
+                <div class="gallery-slide gallery-slide-five" role="img" aria-label="Placeholder image 5 of 5" hidden></div>
+            </div>
+
+            <button class="gallery-arrow gallery-arrow-next" type="button" aria-label="Show next image">&#10095;</button>
+        </div>
+
+        <div class="gallery-dots" aria-label="Choose an image">
+            <button class="gallery-dot is-active" type="button" aria-label="Show image 1" aria-current="true"></button>
+            <button class="gallery-dot" type="button" aria-label="Show image 2"></button>
+            <button class="gallery-dot" type="button" aria-label="Show image 3"></button>
+            <button class="gallery-dot" type="button" aria-label="Show image 4"></button>
+            <button class="gallery-dot" type="button" aria-label="Show image 5"></button>
+        </div>
+    </section>
+
     <div class="information pure-g">
         <div class="pure-u-1 pure-u-md-1-2">
             <div class="l-box">
@@ -171,6 +196,50 @@
         <a href="#">Try now</a> for 14 days. No credit card required. Header image courtesy of <a href='http://unsplash.com/'>Unsplash</a>.
     </p>
 </div>
+
+<script>
+    (function () {
+        var slides = document.querySelectorAll('.gallery-slide');
+        var dots = document.querySelectorAll('.gallery-dot');
+        var previousButton = document.querySelector('.gallery-arrow-previous');
+        var nextButton = document.querySelector('.gallery-arrow-next');
+        var activeIndex = 0;
+
+        function showSlide(index) {
+            activeIndex = (index + slides.length) % slides.length;
+
+            slides.forEach(function (slide, slideIndex) {
+                var isActive = slideIndex === activeIndex;
+                slide.hidden = !isActive;
+                slide.classList.toggle('is-active', isActive);
+            });
+
+            dots.forEach(function (dot, dotIndex) {
+                var isActive = dotIndex === activeIndex;
+                dot.classList.toggle('is-active', isActive);
+                if (isActive) {
+                    dot.setAttribute('aria-current', 'true');
+                } else {
+                    dot.removeAttribute('aria-current');
+                }
+            });
+        }
+
+        previousButton.addEventListener('click', function () {
+            showSlide(activeIndex - 1);
+        });
+
+        nextButton.addEventListener('click', function () {
+            showSlide(activeIndex + 1);
+        });
+
+        dots.forEach(function (dot, dotIndex) {
+            dot.addEventListener('click', function () {
+                showSlide(dotIndex);
+            });
+        });
+    }());
+</script>
 
 </body>
 </html>
